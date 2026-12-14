@@ -1,6 +1,6 @@
 import type { PaginationMeta } from "./types";
 
-const API_BASE = "/api/v1";
+const API_BASE = `${process.env.NEXT_PUBLIC_API_URL}/api/v1`;
 
 export class ApiError extends Error {
   code: string;
