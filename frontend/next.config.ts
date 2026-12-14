@@ -1,0 +1,32 @@
+import type { NextConfig } from "next";
+
+const apiOrigin = process.env.AGROSOL_API_ORIGIN ?? "http://127.0.0.1:4000";
+
+const nextConfig: NextConfig = {
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+  async rewrites() {
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${apiOrigin}/api/v1/:path*`,
+      },
+      {
+        source: "/api/docs",
+        destination: `${apiOrigin}/api/docs`,
+      },
+      {
+        source: "/socket.io/:path*",
+        destination: `${apiOrigin}/socket.io/:path*`,
+      },
+    ];
+  },
+};
+
+export default nextConfig;
