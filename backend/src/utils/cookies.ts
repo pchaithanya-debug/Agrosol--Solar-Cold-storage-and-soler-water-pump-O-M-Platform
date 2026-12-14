@@ -25,8 +25,8 @@ export function parseCookieHeader(header?: string): Record<string, string> {
 function baseCookie(): CookieOptions {
   return {
     httpOnly: true,
-    secure: env.cookieSecure,
-    sameSite: 'lax',
+    secure: env.isProd || env.cookieSecure,
+    sameSite: env.isProd ? 'none' : 'lax',
     path: '/',
     ...(env.cookieDomain ? { domain: env.cookieDomain } : {}),
   };
