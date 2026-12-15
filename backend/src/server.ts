@@ -15,6 +15,7 @@ import { preventiveService } from './services/preventiveService';
 import { mqttService } from './services/mqttService';
 import { simulatorEngine } from './simulator/engine';
 import { settingsService } from './services/settingsService';
+import { runSeed } from './seed/seed';
 import type { UserRole } from './constants';
 
 async function joinInstallationRooms(socket: import('socket.io').Socket, user: { id: string; role: UserRole }) {
@@ -28,11 +29,31 @@ async function joinInstallationRooms(socket: import('socket.io').Socket, user: {
 
 async function boot() {
   await connectDB();
+  if (env.seedDemo && (await UserModel.countDocuments()) === 0) {
+    console.log('[agrosol] empty database detected, seeding demo data...');
+    await runSeed(false);
+  }
   const app = createApp();
   const server = http.createServer(app);
 
   const io = new SocketServer(server, {
-    cors: { origin: env.frontendOrigins, credentials: true },
+    cors: {
+      origin(origin, callback) {
+        if (!origin) return callback(null, true);
+        if (env.frontendOrigins.includes(origin)) return callback(null, true);
+        try {
+          const hostname = new URL(origin).hostname.toLowerCase();
+          if (hostname === 'localhost' || hostname === '127.0.0.1') return callback(null, true);
+          if (env.frontendOriginSuffixes.some((suffix) => hostname.endsWith(suffix.toLowerCase()))) {
+            return callback(null, true);
+          }
+        } catch {
+          return callback(null, false);
+        }
+        return callback(null, false);
+      },
+      credentials: true,
+    },
     path: '/socket.io',
   });
   setRealtimeServer(io);

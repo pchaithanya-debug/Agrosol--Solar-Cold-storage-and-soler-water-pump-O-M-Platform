@@ -1,7 +1,12 @@
-import dotenv from 'dotenv';
+﻿import dotenv from 'dotenv';
 import path from 'path';
 
-dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+const nodeEnv = process.env.NODE_ENV ?? 'development';
+const isTest = nodeEnv === 'test';
+
+if (!isTest) {
+  dotenv.config({ path: path.resolve(process.cwd(), '.env') });
+}
 
 function required(key: string, fallback?: string): string {
   const value = process.env[key] ?? fallback;
@@ -24,8 +29,20 @@ function bool(key: string, fallback: boolean): boolean {
   return ['1', 'true', 'yes', 'on'].includes(raw.toLowerCase());
 }
 
-const nodeEnv = process.env.NODE_ENV ?? 'development';
-const isTest = nodeEnv === 'test';
+function withDatabase(uri: string, database: string): string {
+  const schemeEnd = uri.indexOf('://');
+  if (schemeEnd < 0) return uri;
+  const prefix = uri.slice(0, schemeEnd + 3);
+  const rest = uri.slice(schemeEnd + 3);
+  const queryIndex = rest.indexOf('?');
+  const path = queryIndex >= 0 ? rest.slice(0, queryIndex) : rest;
+  const query = queryIndex >= 0 ? rest.slice(queryIndex) : '';
+  const slashIndex = path.indexOf('/');
+  if (slashIndex < 0) return `${prefix}${path}/${database}${query}`;
+  if (path.length === slashIndex + 1) return `${prefix}${path}${database}${query}`;
+  return uri;
+}
+
 const isProd = nodeEnv === 'production';
 
 export const env = {
@@ -35,9 +52,16 @@ export const env = {
   port: num('PORT', 4000),
   frontendOrigins: (process.env.FRONTEND_ORIGIN ?? 'http://localhost:3000')
     .split(',')
-    .map((origin) => origin.trim())
+    .map((origin) => origin.trim().replace(/\/+$/, ''))
     .filter(Boolean),
-  mongoUri: process.env.MONGODB_URI ?? (isTest ? 'mongodb://127.0.0.1:27017/agrosol_test' : 'mongodb://127.0.0.1:27017/agrosol'),
+  frontendOriginSuffixes: (process.env.FRONTEND_ORIGIN_SUFFIXES ?? '.vercel.app')
+    .split(',')
+    .map((value) => value.trim())
+    .filter(Boolean),
+  mongoUri: withDatabase(
+    process.env.MONGODB_URI ?? (isTest ? 'mongodb://127.0.0.1:27017/agrosol_test' : 'mongodb://127.0.0.1:27017/agrosol'),
+    isTest ? 'agrosol_test' : 'agrosol',
+  ),
   jwtAccessSecret: isTest ? 'test-access-secret' : required('JWT_ACCESS_SECRET'),
   jwtRefreshSecret: isTest ? 'test-refresh-secret' : required('JWT_REFRESH_SECRET'),
   accessTokenTtl: process.env.ACCESS_TOKEN_TTL ?? '15m',

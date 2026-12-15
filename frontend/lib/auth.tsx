@@ -3,7 +3,7 @@
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { api, ApiError } from "./api";
+import { api, isApiError } from "./api";
 import { qk } from "./query-keys";
 import type { Role, User } from "./types";
 
@@ -37,7 +37,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       try {
         return await api.get<User>("/auth/me");
       } catch (error) {
-        if (error instanceof ApiError && error.status === 401) return null;
+        if (isApiError(error) && error.status === 401) return null;
         throw error;
       }
     },
@@ -78,9 +78,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const logout = useCallback(async () => {
     try {
       await api.post("/auth/logout", undefined, { skipAuthRefresh: true });
-    } catch {
-      // ignore network errors while signing out
-    }
+    } catch {}
+    try {
+      await fetch("/api/logout", { method: "POST", credentials: "include" });
+    } catch {}
     queryClient.clear();
     router.replace("/login");
     router.refresh();

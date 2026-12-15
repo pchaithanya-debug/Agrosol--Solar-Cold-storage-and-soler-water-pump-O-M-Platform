@@ -7,6 +7,7 @@
  *
  * All telemetry is clearly marked as simulated. Never run --fresh against production.
  */
+import mongoose from 'mongoose';
 import { connectDB, disconnectDB } from '../config/db';
 import { env } from '../config/env';
 import {
@@ -846,14 +847,12 @@ async function seedReferenceData() {
   });
 }
 
-async function main() {
-  const fresh = process.argv.includes('--fresh');
+export async function runSeed(fresh = false) {
   if (fresh && env.isProd) {
     console.error('[seed] refusing to drop the database in production');
     process.exit(1);
   }
-  await connectDB();
-  console.log(`[seed] connected to ${env.mongoUri}`);
+  console.log(`[seed] connected to ${mongoose.connection.name}`);
 
   if (fresh) {
     await InstallationModel.db.dropDatabase();
@@ -900,11 +899,18 @@ async function main() {
     console.log(`  ${user.role.padEnd(12)} ${user.email}`);
   }
   console.log('\n[seed] all sensor telemetry is simulated for demonstration.');
+}
+
+async function main() {
+  await connectDB();
+  await runSeed(process.argv.includes('--fresh'));
   await disconnectDB();
 }
 
-main().catch(async (error) => {
-  console.error('[seed] failed', error);
-  await disconnectDB().catch(() => undefined);
-  process.exit(1);
-});
+if (require.main === module) {
+  main().catch(async (error) => {
+    console.error('[seed] failed', error);
+    await disconnectDB().catch(() => undefined);
+    process.exit(1);
+  });
+}

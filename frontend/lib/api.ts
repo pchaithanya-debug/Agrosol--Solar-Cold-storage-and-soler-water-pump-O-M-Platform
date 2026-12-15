@@ -1,6 +1,7 @@
 import type { PaginationMeta } from "./types";
 
-const API_BASE = `${process.env.NEXT_PUBLIC_API_URL}/api/v1`;
+const configuredApiBase = process.env.NEXT_PUBLIC_API_URL?.trim().replace(/\/+$/, "");
+const API_BASE = configuredApiBase ? `${configuredApiBase}/api/v1` : "/api/v1";
 
 export class ApiError extends Error {
   code: string;
@@ -60,6 +61,10 @@ async function tryRefresh(): Promise<boolean> {
       });
   }
   return refreshPromise;
+}
+
+export function isApiError(error: unknown): error is ApiError {
+  return error instanceof ApiError;
 }
 
 interface RequestOptions {

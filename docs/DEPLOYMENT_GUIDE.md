@@ -17,47 +17,49 @@ Express API (Render, Fly.io, Railway, or a VPS)
   +--> MQTT broker (optional)
 ```
 
-Cookie-based authentication requires the frontend and API to be same-site, or the browser must be configured for cross-site cookies. The simplest deployments use a reverse proxy so both are served from one domain:
+Cookie-based authentication requires the browser to see the API as same-site. The frontend therefore proxies `/api/v1/*`, `/api/docs*` and `/socket.io/*` to the Express API with Next.js rewrites:
 
 ```
-https://agrosol.example.com/       -> Next.js
-https://agrosol.example.com/api/*  -> Express
+Browser -> https://<vercel-app>.vercel.app/api/v1/*   -> Render API
+Browser -> https://<vercel-app>.vercel.app/socket.io/* -> Render API
+Browser -> https://<vercel-app>.vercel.app/*           -> Next.js UI
 ```
 
-If you host them on separate domains, set `COOKIE_SECURE=true`, `SameSite=None` cookie settings, and add both origins to `FRONTEND_ORIGIN`. The current backend sets `SameSite=Lax`; same-domain deployment is recommended.
+This keeps auth cookies first-party on the Vercel domain even though the API is hosted on Render. Do not point the browser directly at the Render domain; that would require cross-site cookie changes.
 
 ## 2. Environment variables
 
-Backend production values:
+Backend production values (Render):
 
 ```text
 NODE_ENV=production
 PORT=4000
-FRONTEND_ORIGIN=https://agrosol.example.com
-MONGODB_URI=mongodb+srv://...
+FRONTEND_ORIGIN=https://<your-vercel-app>.vercel.app
+FRONTEND_ORIGIN_SUFFIXES=.vercel.app
+MONGODB_URI=mongodb+srv://<user>:<pass>@<cluster>/agrosol?retryWrites=true&w=majority
 JWT_ACCESS_SECRET=<48-byte hex>
 JWT_REFRESH_SECRET=<48-byte hex>
 ACCESS_TOKEN_TTL=15m
 REFRESH_TOKEN_TTL_DAYS=7
 COOKIE_SECURE=true
-COOKIE_DOMAIN=agrosol.example.com
-SEED_DEMO=false
+COOKIE_DOMAIN=
+SEED_DEMO=true
 SIM_ENABLED=true
 SIM_INTERVAL_MS=15000
 SIM_SERVICE_KEY=<48-byte hex>
 MQTT_ENABLED=false
-MQTT_URL=
-MQTT_TOPIC_PREFIX=agrosol
 RATE_LIMIT_MAX=600
 AUTH_RATE_LIMIT_MAX=30
 ```
 
-Frontend production values:
+Frontend production values (Vercel):
 
 ```text
-NEXT_PUBLIC_API_BASE_URL=/api/v1
-NEXT_PUBLIC_SOCKET_URL=https://agrosol.example.com
+AGROSOL_API_ORIGIN=https://<your-render-service>.onrender.com
+NEXT_PUBLIC_SOCKET_URL=https://<your-vercel-app>.vercel.app
 ```
+
+`COOKIE_DOMAIN` must be empty in the Vercel + Render split deployment. The cookie is set through the Vercel origin by the rewrite, so it belongs to the Vercel domain.
 
 Never commit these files.
 
@@ -80,22 +82,26 @@ Do not run `seed:fresh` against production data.
 
 ## 4. API on Render (free web service)
 
-1. Create a new Web Service from the repository.
-2. Root directory: `backend`.
-3. Build command: `npm ci && npm run build`.
-4. Start command: `npm start`.
-5. Add the environment variables above.
-6. Health check path: `/api/v1/health`.
+The repo includes `render.yaml` as a Render Blueprint:
+
+1. In Render, choose **New + → Blueprint** and select the GitHub repository.
+2. Fill in `MONGODB_URI` and `FRONTEND_ORIGIN` when prompted.
+3. Render will create the API service with `rootDir: backend`, `npm install --include=dev && npm run build`, `npm start` and health check `/api/v1/health`. The `--include=dev` flag is required because `tsc` and the seed script use dev dependencies.
+4. With `SEED_DEMO=true`, the API detects an empty user collection on first boot and seeds the demo data automatically. You can also open **Shell** and run `npm run seed` explicitly (or seed from a trusted local machine using the Atlas URI). If the service was created manually instead, set the same root directory, build command, start command and environment variables.
 
 Free instances sleep after inactivity. The simulator and background jobs pause while the instance sleeps. That is acceptable for a demo, but note that sensor silence alerts can appear after wake-up until telemetry resumes.
 
 ## 5. Frontend on Vercel
 
-1. Import the repository.
-2. Root directory: `frontend`.
-3. Framework: Next.js.
-4. Add the frontend environment variables.
-5. Configure a rewrite from `/api/v1/:path*` to the API origin if the frontend and API are on different domains, or keep a same-domain reverse proxy.
+The repo includes `frontend/vercel.json`:
+
+1. In Vercel, choose **Add New → Project** and import the GitHub repository.
+2. Set **Root Directory** to `frontend`.
+3. Framework: Next.js. Build command: `npm run build`.
+4. Add the frontend environment variables listed above. `AGROSOL_API_ORIGIN` must point at the Render service and must be present when Vercel builds, because `next.config.ts` reads it to create the proxy rewrites.
+5. Deploy, then set `FRONTEND_ORIGIN` on Render to the final Vercel URL and redeploy the API if it changed.
+
+The frontend rewrites `/api/v1/:path*`, `/api/docs` and `/socket.io/:path*` to `AGROSOL_API_ORIGIN`, so the browser keeps talking only to the Vercel domain. Do not set `NEXT_PUBLIC_SOCKET_URL` to the Render domain in this topology.
 
 Build locally first to catch type and lint failures:
 
@@ -141,7 +147,7 @@ If exposed publicly, always require a username and password or client certificat
 - [ ] `COOKIE_SECURE=true` behind HTTPS.
 - [ ] `COOKIE_DOMAIN` set to the shared parent domain when applicable.
 - [ ] `FRONTEND_ORIGIN` restricted to real origins.
-- [ ] `SEED_DEMO=false` in production.
+- [ ] `SEED_DEMO=false` in real production; keep it `true` only for demo deployments that need automatic first-boot seeding.
 - [ ] MongoDB network access restricted.
 - [ ] Reverse proxy limits request body size.
 - [ ] TLS certificates valid and auto-renewed.

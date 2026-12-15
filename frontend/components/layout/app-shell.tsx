@@ -24,8 +24,6 @@ export function AppShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (isLoading || user || clearingRef.current) return;
-    // Stale/invalid auth cookies can make the proxy keep redirecting to /dashboard.
-    // Clear the server session cookies before sending the user to /login.
     clearingRef.current = true;
     void logout();
   }, [isLoading, user, logout]);

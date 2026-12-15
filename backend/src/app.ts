@@ -27,8 +27,17 @@ export function createApp() {
   app.use(
     cors({
       origin(origin, callback) {
-        if (!origin || env.frontendOrigins.includes(origin)) return callback(null, true);
-        if (origin.startsWith('http://localhost:') || origin.startsWith('http://127.0.0.1:')) return callback(null, true);
+        if (!origin) return callback(null, true);
+        if (env.frontendOrigins.includes(origin)) return callback(null, true);
+        try {
+          const hostname = new URL(origin).hostname.toLowerCase();
+          if (hostname === 'localhost' || hostname === '127.0.0.1') return callback(null, true);
+          if (env.frontendOriginSuffixes.some((suffix) => hostname.endsWith(suffix.toLowerCase()))) {
+            return callback(null, true);
+          }
+        } catch {
+          return callback(null, false);
+        }
         return callback(null, false);
       },
       credentials: true,

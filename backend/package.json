@@ -4,6 +4,9 @@
   "private": true,
   "description": "AgroSol REST API - Smart Solar Agricultural Infrastructure Management Platform",
   "main": "dist/server.js",
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "dev": "tsx watch src/server.ts",
     "build": "tsc -p tsconfig.json",
