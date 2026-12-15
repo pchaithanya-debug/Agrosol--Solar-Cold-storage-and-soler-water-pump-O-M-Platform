@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { AlertCircle, Eye, EyeOff, KeyRound, Mail } from "lucide-react";
+import { AlertCircle, ArrowLeft, Eye, EyeOff, KeyRound, Mail } from "lucide-react";
 import { useAuth } from "@/lib/auth";
 import { Button } from "@/components/ui/button";
 import { Field, Input } from "@/components/ui/field";
@@ -38,8 +38,15 @@ export default function LoginPage() {
   return (
     <div className="animate-fade-rise">
       <div className="rounded-2xl border border-ink-200 bg-white p-6 shadow-card sm:p-8">
-        <h1 className="text-xl font-semibold tracking-tight text-ink-900">Welcome back</h1>
-        <p className="mt-1 text-sm text-slate-500">Sign in to manage your solar infrastructure.</p>
+        <div className="flex items-start justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-semibold tracking-tight text-ink-900">Welcome back</h1>
+            <p className="mt-1 text-sm text-slate-500">Sign in to manage your solar infrastructure.</p>
+          </div>
+          <Link href="/" className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-ink-200 px-3 py-2 text-xs font-medium text-slate-600 transition-colors hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700">
+            <ArrowLeft className="h-3.5 w-3.5" /> Landing page
+          </Link>
+        </div>
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <Field label="Email address" htmlFor="email">

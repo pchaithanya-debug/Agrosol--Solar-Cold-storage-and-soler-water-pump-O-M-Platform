@@ -5,6 +5,21 @@ import { useAuth } from "@/lib/auth";
 import { BrandMark, Sidebar } from "./sidebar";
 import { Topbar } from "./topbar";
 
+function sendUnloadLogout() {
+  const endpoints = ["/api/v1/auth/logout", "/api/logout"];
+  for (const endpoint of endpoints) {
+    try {
+      let sent = false;
+      if (typeof navigator !== "undefined" && typeof navigator.sendBeacon === "function") {
+        sent = navigator.sendBeacon(endpoint);
+      }
+      if (!sent && typeof fetch === "function") {
+        void fetch(endpoint, { method: "POST", credentials: "include", keepalive: true });
+      }
+    } catch {}
+  }
+}
+
 function FullScreenLoader({ message }: { message?: string }) {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-canvas">
@@ -27,6 +42,15 @@ export function AppShell({ children }: { children: ReactNode }) {
     clearingRef.current = true;
     void logout();
   }, [isLoading, user, logout]);
+
+  useEffect(() => {
+    if (isLoading || !user) return;
+    const onPageHide = (event: PageTransitionEvent) => {
+      if (!event.persisted) sendUnloadLogout();
+    };
+    window.addEventListener("pagehide", onPageHide);
+    return () => window.removeEventListener("pagehide", onPageHide);
+  }, [isLoading, user]);
 
   if (isLoading || !user) {
     return <FullScreenLoader message={isLoading ? undefined : "Redirecting to sign in..."} />;

@@ -1,8 +1,12 @@
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import { LandingPage } from "@/components/landing/landing-page";
 
-export default async function Home() {
-  const store = await cookies();
-  const authenticated = store.has("agrosol_access") || store.has("agrosol_refresh");
-  redirect(authenticated ? "/dashboard" : "/login");
+export const metadata: Metadata = {
+  title: "AgroSol - Smart Solar Agricultural Infrastructure",
+  description:
+    "AgroSol helps teams monitor and manage solar-powered cold storage and water-pumping infrastructure with real-time visibility, maintenance workflows, alerts, analytics, and financing tools.",
+};
+
+export default function Home() {
+  return <LandingPage />;
 }

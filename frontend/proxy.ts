@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 const ACCESS_COOKIE = "agrosol_access";
 const REFRESH_COOKIE = "agrosol_refresh";
-const PUBLIC_PATHS = ["/login", "/register"];
+const PUBLIC_PATHS = ["/", "/login", "/register"];
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -16,7 +16,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(url);
   }
 
-  if (hasSession && isPublic) {
+  if (hasSession && isPublic && pathname !== "/") {
     const url = request.nextUrl.clone();
     url.pathname = "/dashboard";
     url.search = "";

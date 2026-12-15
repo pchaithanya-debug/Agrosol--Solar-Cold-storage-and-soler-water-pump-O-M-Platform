@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { api, isApiError } from "./api";
 import { qk } from "./query-keys";
 import type { Role, User } from "./types";
@@ -26,10 +26,12 @@ interface AuthContextValue {
 }
 
 const AuthContext = createContext<AuthContextValue | null>(null);
+const PUBLIC_ROUTES = ["/", "/login", "/register"];
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const queryClient = useQueryClient();
   const router = useRouter();
+  const pathname = usePathname();
 
   const session = useQuery({
     queryKey: qk.session,
@@ -44,6 +46,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     staleTime: 60_000,
     retry: false,
     refetchOnWindowFocus: false,
+    enabled: !PUBLIC_ROUTES.includes(pathname),
   });
 
   const login = useCallback(
