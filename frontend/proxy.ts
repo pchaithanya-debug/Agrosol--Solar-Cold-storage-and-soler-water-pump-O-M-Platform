@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 
-const ACCESS_COOKIE = "agrosol_access";
-const REFRESH_COOKIE = "agrosol_refresh";
+const ACCESS_COOKIE = "sunphora_access";
+const REFRESH_COOKIE = "sunphora_refresh";
 const PUBLIC_PATHS = ["/", "/login", "/register"];
 
 export function proxy(request: NextRequest) {

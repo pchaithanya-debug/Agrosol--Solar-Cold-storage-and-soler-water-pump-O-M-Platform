@@ -1,4 +1,4 @@
-﻿import dotenv from 'dotenv';
+import dotenv from 'dotenv';
 import path from 'path';
 
 const nodeEnv = process.env.NODE_ENV ?? 'development';
@@ -59,8 +59,8 @@ export const env = {
     .map((value) => value.trim())
     .filter(Boolean),
   mongoUri: withDatabase(
-    process.env.MONGODB_URI ?? (isTest ? 'mongodb://127.0.0.1:27017/agrosol_test' : 'mongodb://127.0.0.1:27017/agrosol'),
-    isTest ? 'agrosol_test' : 'agrosol',
+    process.env.MONGODB_URI ?? (isTest ? 'mongodb://127.0.0.1:27017/sunphora_test' : 'mongodb://127.0.0.1:27017/sunphora'),
+    isTest ? 'sunphora_test' : 'sunphora',
   ),
   jwtAccessSecret: isTest ? 'test-access-secret' : required('JWT_ACCESS_SECRET'),
   jwtRefreshSecret: isTest ? 'test-refresh-secret' : required('JWT_REFRESH_SECRET'),
@@ -76,7 +76,7 @@ export const env = {
   mqttUrl: process.env.MQTT_URL ?? 'mqtt://127.0.0.1:1883',
   mqttUsername: process.env.MQTT_USERNAME || undefined,
   mqttPassword: process.env.MQTT_PASSWORD || undefined,
-  mqttTopicPrefix: process.env.MQTT_TOPIC_PREFIX ?? 'agrosol',
+  mqttTopicPrefix: process.env.MQTT_TOPIC_PREFIX ?? 'sunphora',
   rateLimitWindowMs: num('RATE_LIMIT_WINDOW_MS', 15 * 60 * 1000),
   rateLimitMax: num('RATE_LIMIT_MAX', 600),
   authRateLimitMax: num('AUTH_RATE_LIMIT_MAX', 30),

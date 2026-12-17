@@ -1,6 +1,6 @@
-# AgroSol
+# Sunphora
 
-AgroSol is a full-stack, zero-mandatory-cost SaaS platform for managing solar-powered agricultural cold storage and irrigation pumps. It gives owners, farmers, technicians, finance officers and administrators a single place to monitor equipment, respond to faults, schedule maintenance, and manage subsidy-backed financing.
+Sunphora is a full-stack, zero-mandatory-cost SaaS platform for managing solar-powered agricultural cold storage and irrigation pumps. It gives owners, farmers, technicians, finance officers and administrators a single place to monitor equipment, respond to faults, schedule maintenance, and manage subsidy-backed financing.
 
 All telemetry in the demo environment is simulated.
 
@@ -44,20 +44,20 @@ On Windows PowerShell, use `npm.cmd` if script execution policy blocks `npm.ps1`
 
 ## Demo accounts
 
-Password for every seeded account: `AgroSol@2026`
+Password for every seeded account: `Sunphora@2026`
 
 | Role | Email |
 | --- | --- |
-| Super Administrator | admin@agrosol.test |
-| Finance Officer | finance@agrosol.test |
-| Infrastructure Owner | owner@agrosol.test |
-| Infrastructure Owner | owner2@agrosol.test |
-| Farmer | farmer@agrosol.test |
-| Farmer | farmer2@agrosol.test |
-| Farmer | farmer3@agrosol.test |
-| Technician | tech@agrosol.test |
-| Technician | tech2@agrosol.test |
-| Technician | tech3@agrosol.test |
+| Super Administrator | admin@sunphora.test |
+| Finance Officer | finance@sunphora.test |
+| Infrastructure Owner | owner@sunphora.test |
+| Infrastructure Owner | owner2@sunphora.test |
+| Farmer | farmer@sunphora.test |
+| Farmer | farmer2@sunphora.test |
+| Farmer | farmer3@sunphora.test |
+| Technician | tech@sunphora.test |
+| Technician | tech2@sunphora.test |
+| Technician | tech3@sunphora.test |
 
 ## Scripts
 

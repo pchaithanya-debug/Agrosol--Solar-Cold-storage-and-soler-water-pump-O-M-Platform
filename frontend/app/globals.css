@@ -113,3 +113,19 @@ body {
 .animate-pulse-ring {
   animation: pulse-ring 2s infinite;
 }
+
+@keyframes sun-pulse {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(251, 191, 36, 0.35)); }
+  50% { transform: scale(1.04); filter: drop-shadow(0 0 18px rgba(251, 191, 36, 0.5)); }
+}
+
+.sun-pulse {
+  animation: sun-pulse 4.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sun-pulse {
+    animation: none;
+  }
+}

@@ -128,7 +128,7 @@ export default function ProfilePage() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
-          <SectionCard title="Personal details" description="Update how your name and contact details appear across AgroSol.">
+          <SectionCard title="Personal details" description="Update how your name and contact details appear across Sunphora.">
             <div className="space-y-3">
               <div className="grid gap-3 sm:grid-cols-2">
                 <Field label="Full name" htmlFor="profileName" required>

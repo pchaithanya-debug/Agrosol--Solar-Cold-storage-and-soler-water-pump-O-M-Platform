@@ -1,5 +1,5 @@
 /**
- * AgroSol database seed.
+ * Sunphora database seed.
  *
  * Usage:
  *   npm run seed          # replaces demo data (safe merge-by-delete for demo collections)
@@ -43,7 +43,7 @@ import { financeService } from '../services/financeService';
 import { DEFAULT_SETTINGS } from '../services/settingsService';
 import { makeCode } from '../utils/ids';
 
-const DEMO_PASSWORD = 'AgroSol@2026';
+const DEMO_PASSWORD = 'Sunphora@2026';
 
 interface SeedUser {
   key: string;
@@ -55,16 +55,16 @@ interface SeedUser {
 }
 
 const USERS: SeedUser[] = [
-  { key: 'admin', name: 'Aarav Sharma', email: 'admin@agrosol.test', role: 'SUPER_ADMIN', phone: '+91 98200 10001', address: { village: 'Kothrud', district: 'Pune', state: 'Maharashtra' } },
-  { key: 'finance', name: 'Meera Iyer', email: 'finance@agrosol.test', role: 'FINANCE', phone: '+91 98200 10002', address: { village: 'Shivajinagar', district: 'Pune', state: 'Maharashtra' } },
-  { key: 'owner1', name: 'Ramesh Patil', email: 'owner@agrosol.test', role: 'OWNER', phone: '+91 98220 20001', address: { village: 'Baramati', district: 'Pune', state: 'Maharashtra' } },
-  { key: 'owner2', name: 'Sunita Devi', email: 'owner2@agrosol.test', role: 'OWNER', phone: '+91 98760 20002', address: { village: 'Karnal', district: 'Karnal', state: 'Haryana' } },
-  { key: 'farmer1', name: 'Arjun Kale', email: 'farmer@agrosol.test', role: 'FARMER', phone: '+91 98900 30001', address: { village: 'Indapur', district: 'Pune', state: 'Maharashtra' } },
-  { key: 'farmer2', name: 'Lakshmi Reddy', email: 'farmer2@agrosol.test', role: 'FARMER', phone: '+91 98910 30002', address: { village: 'Kurnool', district: 'Kurnool', state: 'Andhra Pradesh' } },
-  { key: 'farmer3', name: 'Gurpreet Singh', email: 'farmer3@agrosol.test', role: 'FARMER', phone: '+91 98880 30003', address: { village: 'Abohar', district: 'Fazilka', state: 'Punjab' } },
-  { key: 'tech1', name: 'Vikram Jadhav', email: 'tech@agrosol.test', role: 'TECHNICIAN', phone: '+91 97650 40001', address: { village: 'Hadapsar', district: 'Pune', state: 'Maharashtra' } },
-  { key: 'tech2', name: 'Anita Verma', email: 'tech2@agrosol.test', role: 'TECHNICIAN', phone: '+91 98110 40002', address: { village: 'Panipat', district: 'Panipat', state: 'Haryana' } },
-  { key: 'tech3', name: 'Suresh Nair', email: 'tech3@agrosol.test', role: 'TECHNICIAN', phone: '+91 98450 40003', address: { village: 'Thrissur', district: 'Thrissur', state: 'Kerala' } },
+  { key: 'admin', name: 'Aarav Sharma', email: 'admin@sunphora.test', role: 'SUPER_ADMIN', phone: '+91 98200 10001', address: { village: 'Kothrud', district: 'Pune', state: 'Maharashtra' } },
+  { key: 'finance', name: 'Meera Iyer', email: 'finance@sunphora.test', role: 'FINANCE', phone: '+91 98200 10002', address: { village: 'Shivajinagar', district: 'Pune', state: 'Maharashtra' } },
+  { key: 'owner1', name: 'Ramesh Patil', email: 'owner@sunphora.test', role: 'OWNER', phone: '+91 98220 20001', address: { village: 'Baramati', district: 'Pune', state: 'Maharashtra' } },
+  { key: 'owner2', name: 'Sunita Devi', email: 'owner2@sunphora.test', role: 'OWNER', phone: '+91 98760 20002', address: { village: 'Karnal', district: 'Karnal', state: 'Haryana' } },
+  { key: 'farmer1', name: 'Arjun Kale', email: 'farmer@sunphora.test', role: 'FARMER', phone: '+91 98900 30001', address: { village: 'Indapur', district: 'Pune', state: 'Maharashtra' } },
+  { key: 'farmer2', name: 'Lakshmi Reddy', email: 'farmer2@sunphora.test', role: 'FARMER', phone: '+91 98910 30002', address: { village: 'Kurnool', district: 'Kurnool', state: 'Andhra Pradesh' } },
+  { key: 'farmer3', name: 'Gurpreet Singh', email: 'farmer3@sunphora.test', role: 'FARMER', phone: '+91 98880 30003', address: { village: 'Abohar', district: 'Fazilka', state: 'Punjab' } },
+  { key: 'tech1', name: 'Vikram Jadhav', email: 'tech@sunphora.test', role: 'TECHNICIAN', phone: '+91 97650 40001', address: { village: 'Hadapsar', district: 'Pune', state: 'Maharashtra' } },
+  { key: 'tech2', name: 'Anita Verma', email: 'tech2@sunphora.test', role: 'TECHNICIAN', phone: '+91 98110 40002', address: { village: 'Panipat', district: 'Panipat', state: 'Haryana' } },
+  { key: 'tech3', name: 'Suresh Nair', email: 'tech3@sunphora.test', role: 'TECHNICIAN', phone: '+91 98450 40003', address: { village: 'Thrissur', district: 'Thrissur', state: 'Kerala' } },
 ];
 
 interface InstallationSeed {
@@ -894,7 +894,7 @@ export async function runSeed(fresh = false) {
     changes: { fresh, installations: Object.keys(installations).length, users: Object.keys(users).length, simulated: true },
   });
 
-  console.log('\n[seed] complete. Demo accounts (password: AgroSol@2026):');
+  console.log('\n[seed] complete. Demo accounts (password: Sunphora@2026):');
   for (const user of USERS) {
     console.log(`  ${user.role.padEnd(12)} ${user.email}`);
   }

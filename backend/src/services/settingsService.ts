@@ -13,8 +13,8 @@ interface SettingDefinition {
 }
 
 export const DEFAULT_SETTINGS: SettingDefinition[] = [
-  { key: 'system.name', value: 'AgroSol', description: 'Platform display name', group: 'General', editable: true },
-  { key: 'system.supportEmail', value: 'support@agrosol.local', description: 'Support contact email shown to users', group: 'General', editable: true },
+  { key: 'system.name', value: 'Sunphora', description: 'Platform display name', group: 'General', editable: true },
+  { key: 'system.supportEmail', value: 'support@sunphora.local', description: 'Support contact email shown to users', group: 'General', editable: true },
   { key: 'system.timezone', value: 'Asia/Kolkata', description: 'Reporting timezone', group: 'General', editable: true },
   { key: 'alerts.autoMaintenance', value: true, description: 'Automatically raise maintenance requests for critical conditions', group: 'Alerts', editable: true },
   { key: 'alerts.escalationMinutes', value: 30, description: 'Minutes before an unacknowledged warning escalates to critical', group: 'Alerts', editable: true },

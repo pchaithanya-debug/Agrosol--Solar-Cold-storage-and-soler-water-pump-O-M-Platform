@@ -25,7 +25,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
               <Leaf className="h-6 w-6" />
             </span>
             <div>
-              <p className="text-lg font-semibold text-white">AgroSol</p>
+              <p className="text-lg font-semibold text-white">Sunphora</p>
               <p className="text-xs font-medium uppercase tracking-wider text-emerald-200">Solar agri infrastructure</p>
             </div>
           </div>
@@ -69,7 +69,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
               <Leaf className="h-5 w-5" />
             </span>
             <div>
-              <p className="text-sm font-semibold text-ink-900">AgroSol</p>
+              <p className="text-sm font-semibold text-ink-900">Sunphora</p>
               <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
                 Solar agri infrastructure
               </p>

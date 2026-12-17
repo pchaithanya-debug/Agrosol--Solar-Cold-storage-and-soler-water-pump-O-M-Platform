@@ -1,4 +1,4 @@
-# AgroSol Deployment Guide
+# Sunphora Deployment Guide
 
 The platform is designed to run on free or low-cost tiers. This guide covers a practical public demo deployment and a small production deployment.
 
@@ -36,7 +36,7 @@ NODE_ENV=production
 PORT=4000
 FRONTEND_ORIGIN=https://<your-vercel-app>.vercel.app
 FRONTEND_ORIGIN_SUFFIXES=.vercel.app
-MONGODB_URI=mongodb+srv://<user>:<pass>@<cluster>/agrosol?retryWrites=true&w=majority
+MONGODB_URI=mongodb+srv://<user>:<pass>@<cluster>/sunphora?retryWrites=true&w=majority
 JWT_ACCESS_SECRET=<48-byte hex>
 JWT_REFRESH_SECRET=<48-byte hex>
 ACCESS_TOKEN_TTL=15m
@@ -55,7 +55,7 @@ AUTH_RATE_LIMIT_MAX=30
 Frontend production values (Vercel):
 
 ```text
-AGROSOL_API_ORIGIN=https://<your-render-service>.onrender.com
+SUNPHORA_API_ORIGIN=https://<your-render-service>.onrender.com
 NEXT_PUBLIC_SOCKET_URL=https://<your-vercel-app>.vercel.app
 ```
 
@@ -68,7 +68,7 @@ Never commit these files.
 1. Create a free M0 cluster.
 2. Create a database user with a strong password.
 3. Allow your API host's outbound IPs. For demos, a temporary `0.0.0.0/0` rule is possible but not recommended long-term.
-4. Copy the SRV connection string and append the database name, for example `/agrosol`.
+4. Copy the SRV connection string and append the database name, for example `/sunphora`.
 5. Run the seed once from a trusted machine:
 
 ```powershell
@@ -98,10 +98,10 @@ The repo includes `frontend/vercel.json`:
 1. In Vercel, choose **Add New → Project** and import the GitHub repository.
 2. Set **Root Directory** to `frontend`.
 3. Framework: Next.js. Build command: `npm run build`.
-4. Add the frontend environment variables listed above. `AGROSOL_API_ORIGIN` must point at the Render service and must be present when Vercel builds, because `next.config.ts` reads it to create the proxy rewrites.
+4. Add the frontend environment variables listed above. `SUNPHORA_API_ORIGIN` must point at the Render service and must be present when Vercel builds, because `next.config.ts` reads it to create the proxy rewrites.
 5. Deploy, then set `FRONTEND_ORIGIN` on Render to the final Vercel URL and redeploy the API if it changed.
 
-The frontend rewrites `/api/v1/:path*`, `/api/docs` and `/socket.io/:path*` to `AGROSOL_API_ORIGIN`, so the browser keeps talking only to the Vercel domain. Do not set `NEXT_PUBLIC_SOCKET_URL` to the Render domain in this topology.
+The frontend rewrites `/api/v1/:path*`, `/api/docs` and `/socket.io/:path*` to `SUNPHORA_API_ORIGIN`, so the browser keeps talking only to the Vercel domain. Do not set `NEXT_PUBLIC_SOCKET_URL` to the Render domain in this topology.
 
 Build locally first to catch type and lint failures:
 
@@ -116,7 +116,7 @@ npm run build
 Use Caddy or Nginx on a small VPS:
 
 ```caddy
-agrosol.example.com {
+sunphora.example.com {
   handle /api/* {
     reverse_proxy 127.0.0.1:4000
   }
@@ -163,13 +163,13 @@ If exposed publicly, always require a username and password or client certificat
 Atlas M0 does not include automated backups. Schedule `mongodump` from a trusted host:
 
 ```powershell
-mongodump --uri="mongodb+srv://..." --out="backups/agrosol-$(Get-Date -Format yyyyMMdd)"
+mongodump --uri="mongodb+srv://..." --out="backups/sunphora-$(Get-Date -Format yyyyMMdd)"
 ```
 
 ### Restore
 
 ```powershell
-mongorestore --uri="mongodb+srv://..." "backups/agrosol-20260101"
+mongorestore --uri="mongodb+srv://..." "backups/sunphora-20260101"
 ```
 
 ### Logs

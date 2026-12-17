@@ -1,10 +1,10 @@
 export const openApiDocument = {
   openapi: '3.0.3',
   info: {
-    title: 'AgroSol API',
+    title: 'Sunphora API',
     version: '1.0.0',
     description:
-      'REST API for the AgroSol platform — solar cold storage and solar water pump management, IoT telemetry, alerts, preventive maintenance, financing and analytics. All telemetry is simulated for demonstration.',
+      'REST API for the Sunphora platform — solar cold storage and solar water pump management, IoT telemetry, alerts, preventive maintenance, financing and analytics. All telemetry is simulated for demonstration.',
   },
   servers: [{ url: 'http://localhost:4000', description: 'Local development' }],
   tags: [
@@ -23,7 +23,7 @@ export const openApiDocument = {
   ],
   components: {
     securitySchemes: {
-      cookieAuth: { type: 'apiKey', in: 'cookie', name: 'agrosol_access' },
+      cookieAuth: { type: 'apiKey', in: 'cookie', name: 'sunphora_access' },
       bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
     },
     schemas: {

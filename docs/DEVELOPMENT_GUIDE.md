@@ -1,4 +1,4 @@
-# AgroSol Development Guide
+# Sunphora Development Guide
 
 ## 1. Repository layout
 
@@ -100,7 +100,7 @@ lib/format
 ## 4. Authentication flow
 
 1. Login posts credentials to `/api/v1/auth/login`.
-2. The API sets `agrosol_access` and `agrosol_refresh` cookies.
+2. The API sets `sunphora_access` and `sunphora_refresh` cookies.
 3. The frontend calls `/auth/me` on load.
 4. A 401 triggers one refresh attempt; concurrent failures should share a single refresh promise.
 5. Logout posts to `/auth/logout` and clears local query caches.
@@ -175,7 +175,7 @@ Jobs must be idempotent and safe to run concurrently with API requests.
 - Test state machines at the boundary.
 - Test money math with integer expectations.
 - Prefer integration tests through HTTP against a real test database.
-- Keep test data isolated by dropping `agrosol_test` before each file.
+- Keep test data isolated by dropping `sunphora_test` before each file.
 
 See [TESTING_GUIDE.md](TESTING_GUIDE.md).
 

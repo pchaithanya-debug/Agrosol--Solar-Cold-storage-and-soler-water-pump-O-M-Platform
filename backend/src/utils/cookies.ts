@@ -1,8 +1,8 @@
 import type { CookieOptions, Response } from 'express';
 import { env } from '../config/env';
 
-export const ACCESS_COOKIE = 'agrosol_access';
-export const REFRESH_COOKIE = 'agrosol_refresh';
+export const ACCESS_COOKIE = 'sunphora_access';
+export const REFRESH_COOKIE = 'sunphora_refresh';
 
 export function parseCookieHeader(header?: string): Record<string, string> {
   const cookies: Record<string, string> = {};

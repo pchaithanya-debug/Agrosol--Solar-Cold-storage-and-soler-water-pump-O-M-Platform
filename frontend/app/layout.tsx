@@ -4,12 +4,12 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "AgroSol — Solar Cold Storage & Water Pump Management",
-    template: "%s · AgroSol",
+    default: "Sunphora — Solar Cold Storage & Water Pump Management",
+    template: "%s · Sunphora",
   },
   description:
-    "AgroSol is an end-to-end platform for monitoring and financing solar-powered cold storage and agricultural water pumps.",
-  applicationName: "AgroSol",
+    "Sunphora is an end-to-end platform for monitoring and financing solar-powered cold storage and agricultural water pumps.",
+  applicationName: "Sunphora",
   keywords: ["solar", "cold storage", "water pump", "agriculture", "monitoring", "financing"],
 };
 

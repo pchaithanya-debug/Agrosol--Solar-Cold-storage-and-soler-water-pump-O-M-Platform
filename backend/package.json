@@ -1,8 +1,8 @@
 {
-  "name": "agrosol-backend",
+  "name": "sunphora-backend",
   "version": "1.0.0",
   "private": true,
-  "description": "AgroSol REST API - Smart Solar Agricultural Infrastructure Management Platform",
+  "description": "Sunphora REST API - Smart Solar Agricultural Infrastructure Management Platform",
   "main": "dist/server.js",
   "engines": {
     "node": ">=20.9.0"

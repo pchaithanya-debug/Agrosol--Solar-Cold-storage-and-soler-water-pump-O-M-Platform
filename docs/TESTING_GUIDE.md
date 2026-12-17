@@ -1,4 +1,4 @@
-# AgroSol Testing Guide
+# Sunphora Testing Guide
 
 ## 1. Backend tests
 
@@ -12,7 +12,7 @@ npm test
 The test environment is configured in `vitest.config.ts` and `tests/setup.ts`:
 
 - `NODE_ENV=test`
-- database `mongodb://127.0.0.1:27017/agrosol_test`
+- database `mongodb://127.0.0.1:27017/sunphora_test`
 - test JWT secrets
 - simulation and MQTT disabled
 - rate limiting skipped

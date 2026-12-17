@@ -15,7 +15,7 @@ import { telemetryRouter } from './telemetry.routes';
 export const apiRouter = Router();
 
 apiRouter.get('/health', (_req, res) => {
-  res.json({ success: true, data: { status: 'ok', service: 'agrosol-api', timestamp: new Date().toISOString() } });
+  res.json({ success: true, data: { status: 'ok', service: 'sunphora-api', timestamp: new Date().toISOString() } });
 });
 
 apiRouter.use('/auth', authRouter);

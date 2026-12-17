@@ -1,6 +1,6 @@
-# AgroSol Setup Guide
+# Sunphora Setup Guide
 
-This guide takes a new developer from a clean machine to a running AgroSol stack with demo data.
+This guide takes a new developer from a clean machine to a running Sunphora stack with demo data.
 
 ## 1. Prerequisites
 
@@ -49,7 +49,7 @@ brew services start mongodb-community
 
 Follow the official MongoDB package instructions for your distribution and enable the `mongod` service.
 
-No replica set is required. AgroSol uses guarded state transitions and compensating writes instead of multi-document transactions.
+No replica set is required. Sunphora uses guarded state transitions and compensating writes instead of multi-document transactions.
 
 ## 3. Backend
 
@@ -77,7 +77,7 @@ If PowerShell blocks `npm`, use `npm.cmd` for every command.
 | `NODE_ENV` | `development` | Runtime mode |
 | `PORT` | `4000` | API port |
 | `FRONTEND_ORIGIN` | `http://localhost:3000` | Allowed CORS origins, comma separated |
-| `MONGODB_URI` | `mongodb://127.0.0.1:27017/agrosol` | Database connection |
+| `MONGODB_URI` | `mongodb://127.0.0.1:27017/sunphora` | Database connection |
 | `JWT_ACCESS_SECRET` | required | Access token signing key |
 | `JWT_REFRESH_SECRET` | required | Refresh token signing key |
 | `ACCESS_TOKEN_TTL` | `15m` | Access token lifetime |
@@ -91,7 +91,7 @@ If PowerShell blocks `npm`, use `npm.cmd` for every command.
 | `MQTT_ENABLED` | `false` | Connect to an MQTT broker |
 | `MQTT_URL` | `mqtt://127.0.0.1:1883` | Broker URL |
 | `MQTT_USERNAME` / `MQTT_PASSWORD` | empty | Broker credentials |
-| `MQTT_TOPIC_PREFIX` | `agrosol` | Topic namespace |
+| `MQTT_TOPIC_PREFIX` | `sunphora` | Topic namespace |
 | `RATE_LIMIT_WINDOW_MS` | `900000` | General limiter window |
 | `RATE_LIMIT_MAX` | `600` | General limiter max |
 | `AUTH_RATE_LIMIT_MAX` | `30` | Login/register limiter max |
@@ -108,13 +108,13 @@ Check:
 - `http://localhost:4000/api/v1/health`
 - `http://localhost:4000/api/docs`
 
-Demo password: `AgroSol@2026` for every seeded account. See the root README for the full list.
+Demo password: `Sunphora@2026` for every seeded account. See the root README for the full list.
 
 ### Useful backend commands
 
 ```powershell
 npm run typecheck   # TypeScript
-npm test            # Vitest integration tests (uses agrosol_test)
+npm test            # Vitest integration tests (uses sunphora_test)
 npm run sim         # standalone simulator process
 npm run build       # compile to dist/
 npm start           # run compiled server
@@ -161,10 +161,10 @@ MQTT_ENABLED=true
 MQTT_URL=mqtt://127.0.0.1:1883
 ```
 
-AgroSol subscribes to:
+Sunphora subscribes to:
 
 ```text
-agrosol/<installationCode>/sensors/<sensorType>
+sunphora/<installationCode>/sensors/<sensorType>
 ```
 
 See [IOT_INTEGRATION_GUIDE.md](IOT_INTEGRATION_GUIDE.md) for payloads.

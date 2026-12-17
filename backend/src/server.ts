@@ -30,7 +30,7 @@ async function joinInstallationRooms(socket: import('socket.io').Socket, user: {
 async function boot() {
   await connectDB();
   if (env.seedDemo && (await UserModel.countDocuments()) === 0) {
-    console.log('[agrosol] empty database detected, seeding demo data...');
+    console.log('[sunphora] empty database detected, seeding demo data...');
     await runSeed(false);
   }
   const app = createApp();
@@ -119,13 +119,13 @@ async function boot() {
   escalationJob.unref();
 
   server.listen(env.port, () => {
-    console.log(`[agrosol] API listening on http://localhost:${env.port}`);
-    console.log(`[agrosol] Swagger docs at http://localhost:${env.port}/api/docs`);
-    console.log(`[agrosol] environment=${env.nodeEnv} simulator=${simulatorEngine.isRunning() ? 'on' : 'off'} mqtt=${env.mqttEnabled ? 'on' : 'off'}`);
+    console.log(`[sunphora] API listening on http://localhost:${env.port}`);
+    console.log(`[sunphora] Swagger docs at http://localhost:${env.port}/api/docs`);
+    console.log(`[sunphora] environment=${env.nodeEnv} simulator=${simulatorEngine.isRunning() ? 'on' : 'off'} mqtt=${env.mqttEnabled ? 'on' : 'off'}`);
   });
 
   const shutdown = async (signal: string) => {
-    console.log(`[agrosol] received ${signal}, shutting down...`);
+    console.log(`[sunphora] received ${signal}, shutting down...`);
     clearInterval(silenceJob);
     clearInterval(preventiveJob);
     clearInterval(escalationJob);
@@ -138,11 +138,11 @@ async function boot() {
   };
   process.on('SIGINT', () => void shutdown('SIGINT'));
   process.on('SIGTERM', () => void shutdown('SIGTERM'));
-  process.on('unhandledRejection', (reason) => console.error('[agrosol] unhandled rejection', reason));
-  process.on('uncaughtException', (error) => console.error('[agrosol] uncaught exception', error));
+  process.on('unhandledRejection', (reason) => console.error('[sunphora] unhandled rejection', reason));
+  process.on('uncaughtException', (error) => console.error('[sunphora] uncaught exception', error));
 }
 
 boot().catch((error) => {
-  console.error('[agrosol] failed to start', error);
+  console.error('[sunphora] failed to start', error);
   process.exit(1);
 });

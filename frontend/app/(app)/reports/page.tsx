@@ -182,7 +182,7 @@ export default function ReportsPage() {
           description="All installations in scope with status, location, capacity, health, active alerts and open maintenance."
           format="CSV"
           loading={downloading === "installations"}
-          onDownload={() => download("installations", "/reports/installations.csv", `agrosol-installations-${date}.csv`)}
+          onDownload={() => download("installations", "/reports/installations.csv", `sunphora-installations-${date}.csv`)}
         />
 
         <ReportCard
@@ -192,7 +192,7 @@ export default function ReportsPage() {
           format="CSV"
           loading={downloading === "alerts"}
           onDownload={() =>
-            download("alerts", "/reports/alerts.csv", `agrosol-alerts-${date}.csv`, {
+            download("alerts", "/reports/alerts.csv", `sunphora-alerts-${date}.csv`, {
               range,
               status: alertStatus || undefined,
               severity: alertSeverity || undefined,
@@ -213,7 +213,7 @@ export default function ReportsPage() {
           format="CSV"
           loading={downloading === "maintenance"}
           onDownload={() =>
-            download("maintenance", "/reports/maintenance.csv", `agrosol-maintenance-${date}.csv`, {
+            download("maintenance", "/reports/maintenance.csv", `sunphora-maintenance-${date}.csv`, {
               range,
               status: maintenanceStatus || undefined,
             })
@@ -232,7 +232,7 @@ export default function ReportsPage() {
           format="CSV"
           loading={downloading === "usage"}
           onDownload={() =>
-            download("usage", "/reports/usage.csv", `agrosol-usage-${date}.csv`, { range })
+            download("usage", "/reports/usage.csv", `sunphora-usage-${date}.csv`, { range })
           }
         >
           <p className="text-[11px] text-slate-400">{rangeLabel}</p>
@@ -245,7 +245,7 @@ export default function ReportsPage() {
             description="Financing applications with farmer, installation, amounts, subsidy, status and decision details."
             format="CSV"
             loading={downloading === "loans"}
-            onDownload={() => download("loans", "/reports/loans.csv", `agrosol-loans-${date}.csv`)}
+            onDownload={() => download("loans", "/reports/loans.csv", `sunphora-loans-${date}.csv`)}
           />
         ) : null}
 
@@ -256,7 +256,7 @@ export default function ReportsPage() {
             description="Recorded repayments with loan code, instalment, amount, method, reference and recorder."
             format="CSV"
             loading={downloading === "payments"}
-            onDownload={() => download("payments", "/reports/payments.csv", `agrosol-payments-${date}.csv`)}
+            onDownload={() => download("payments", "/reports/payments.csv", `sunphora-payments-${date}.csv`)}
           />
         ) : null}
 
@@ -270,7 +270,7 @@ export default function ReportsPage() {
           onDownload={() => {
             if (!selectedInstallation) return;
             const safeName = selectedInstallation.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-            download("pdf", `/reports/installations/${selectedInstallation.id}.pdf`, `agrosol-${safeName || selectedInstallation.code}-${date}.pdf`);
+            download("pdf", `/reports/installations/${selectedInstallation.id}.pdf`, `sunphora-${safeName || selectedInstallation.code}-${date}.pdf`);
           }}
         >
           <Field label="Installation" htmlFor="reportInstallation">

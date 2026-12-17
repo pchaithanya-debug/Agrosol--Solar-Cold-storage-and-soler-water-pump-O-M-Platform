@@ -46,7 +46,7 @@ export function Sidebar({
         <div className="flex h-16 items-center gap-2.5 border-b border-ink-100 px-4">
           <BrandMark />
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-semibold text-ink-900">AgroSol</p>
+            <p className="truncate text-sm font-semibold text-ink-900">Sunphora</p>
             <p className="truncate text-[10px] font-medium uppercase tracking-wider text-slate-400">
               Solar agri infrastructure
             </p>

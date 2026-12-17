@@ -27,7 +27,7 @@ describe('authentication', () => {
     expect(response.body.data.user).not.toHaveProperty('passwordHash');
 
     const cookies = response.headers['set-cookie'] as unknown as string[];
-    expect(cookies.some((cookie) => cookie.startsWith('agrosol_access='))).toBe(true);
+    expect(cookies.some((cookie) => cookie.startsWith('sunphora_access='))).toBe(true);
     expect(cookies.some((cookie) => cookie.includes('HttpOnly'))).toBe(true);
 
     const cookie = cookies.map((entry) => entry.split(';')[0]).join('; ');
@@ -59,7 +59,7 @@ describe('authentication', () => {
   it('refreshes an authenticated session from the refresh cookie', async () => {
     const { response, cookie } = await login('new.farmer@test.local');
     expect(response.status).toBe(200);
-    expect(cookie).toContain('agrosol_refresh=');
+    expect(cookie).toContain('sunphora_refresh=');
 
     const refreshed = await request(app).post('/api/v1/auth/refresh').set('Cookie', cookie);
     expect(refreshed.status).toBe(200);

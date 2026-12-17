@@ -60,7 +60,7 @@ export function createApp() {
     res.json({
       success: true,
       data: {
-        name: 'AgroSol API',
+        name: 'Sunphora API',
         version: '1.0.0',
         docs: '/api/docs',
         health: '/api/v1/health',
@@ -68,7 +68,7 @@ export function createApp() {
     });
   });
 
-  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiDocument, { customSiteTitle: 'AgroSol API Docs' }));
+  app.use('/api/docs', swaggerUi.serve, swaggerUi.setup(openApiDocument, { customSiteTitle: 'Sunphora API Docs' }));
   app.get('/api/docs.json', (_req, res) => res.json(openApiDocument));
 
   app.use('/api/v1', apiRouter);

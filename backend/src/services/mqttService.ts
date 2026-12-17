@@ -39,7 +39,7 @@ export const mqttService = {
       client = mqtt.connect(env.mqttUrl, {
         username: env.mqttUsername,
         password: env.mqttPassword,
-        clientId: `agrosol-api-${Math.random().toString(16).slice(2, 8)}`,
+        clientId: `sunphora-api-${Math.random().toString(16).slice(2, 8)}`,
         reconnectPeriod: 5000,
         connectTimeout: 8000,
       });

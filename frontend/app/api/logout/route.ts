@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 export async function POST() {
   const store = await cookies();
-  store.delete("agrosol_access");
-  store.delete("agrosol_refresh");
+  store.delete("sunphora_access");
+  store.delete("sunphora_refresh");
   return NextResponse.json({ success: true, data: { loggedOut: true } });
 }

@@ -237,11 +237,11 @@ export const SCENARIO_LABELS: Record<SimulationScenario, string> = {
 };
 
 export const DEMO_ACCOUNTS: { email: string; role: Role; label: string }[] = [
-  { email: "admin@agrosol.test", role: "SUPER_ADMIN", label: "Administrator" },
-  { email: "owner@agrosol.test", role: "OWNER", label: "Owner" },
-  { email: "farmer@agrosol.test", role: "FARMER", label: "Farmer" },
-  { email: "tech@agrosol.test", role: "TECHNICIAN", label: "Technician" },
-  { email: "finance@agrosol.test", role: "FINANCE", label: "Finance" },
+  { email: "admin@sunphora.test", role: "SUPER_ADMIN", label: "Administrator" },
+  { email: "owner@sunphora.test", role: "OWNER", label: "Owner" },
+  { email: "farmer@sunphora.test", role: "FARMER", label: "Farmer" },
+  { email: "tech@sunphora.test", role: "TECHNICIAN", label: "Technician" },
+  { email: "finance@sunphora.test", role: "FINANCE", label: "Finance" },
 ];
 
-export const DEMO_PASSWORD = "AgroSol@2026";
+export const DEMO_PASSWORD = "Sunphora@2026";

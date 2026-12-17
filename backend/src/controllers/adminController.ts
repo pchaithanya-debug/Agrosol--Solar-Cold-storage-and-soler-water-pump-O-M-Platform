@@ -74,7 +74,7 @@ export const adminController = {
       AlertModel.countDocuments({ status: { $in: ['OPEN', 'ACKNOWLEDGED'] } }),
     ]);
     return ok(res, {
-      app: { name: 'AgroSol API', version: '1.0.0', environment: env.nodeEnv, uptimeSeconds: Math.round(process.uptime()) },
+      app: { name: 'Sunphora API', version: '1.0.0', environment: env.nodeEnv, uptimeSeconds: Math.round(process.uptime()) },
       database: { readyState: mongoose.connection.readyState, name: mongoose.connection.name, host: mongoose.connection.host },
       counts: { users, installations, readings, openAlerts },
       simulator: { ...simulatorEngine.status(), mqttConnected: mqttService.isConnected() },

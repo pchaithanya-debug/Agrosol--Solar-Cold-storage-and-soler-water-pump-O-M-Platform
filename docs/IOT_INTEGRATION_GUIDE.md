@@ -1,6 +1,6 @@
-# AgroSol IoT Integration Guide
+# Sunphora IoT Integration Guide
 
-This guide describes how physical sensors and gateways can feed AgroSol. The same ingestion pipeline is used by the simulator, HTTP clients and MQTT devices.
+This guide describes how physical sensors and gateways can feed Sunphora. The same ingestion pipeline is used by the simulator, HTTP clients and MQTT devices.
 
 ## 1. Sensor set
 
@@ -37,7 +37,7 @@ Sensors are provisioned automatically with the installation. Readings for an unk
 Example:
 
 ```
-agrosol/CS-2026-AB12CD/sensors/TEMPERATURE
+sunphora/CS-2026-AB12CD/sensors/TEMPERATURE
 ```
 
 Payload:
@@ -159,7 +159,7 @@ Elapsed time is capped at 10 minutes to avoid huge jumps after an outage. Cumula
 Use `mosquitto_pub`:
 
 ```bash
-mosquitto_pub -h localhost -t "agrosol/CS-2026-AB12CD/sensors/TEMPERATURE" \
+mosquitto_pub -h localhost -t "sunphora/CS-2026-AB12CD/sensors/TEMPERATURE" \
   -m '{"value": 9.5, "source": "HARDWARE"}'
 ```
 

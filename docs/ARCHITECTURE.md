@@ -1,4 +1,4 @@
-# Architecture — AgroSol
+# Architecture — Sunphora
 
 ## 1. High-Level Topology
 
@@ -11,11 +11,11 @@
                                                                                               │ Mongoose
                                                                                    ┌──────────▼───────────────────┐
                                                                                    │ MongoDB (:27017)             │
-                                                                                   │ agrosol / agrosol_test       │
+                                                                                   │ sunphora / sunphora_test       │
                                                                                    └──────────▲───────────────────┘
               ┌─────────────────────────────┐      optional MQTT      ┌───────────┴───────────────────┐
               │ Sensor Simulator (worker)   │ ─────────────────────▶ │ Mosquitto broker (optional)   │
-              │ background + standalone CLI │                        │ agrosol/{id}/sensors/...      │
+              │ background + standalone CLI │                        │ sunphora/{id}/sensors/...      │
               └─────────────────────────────┘                        └───────────────────────────────┘
 ```
 

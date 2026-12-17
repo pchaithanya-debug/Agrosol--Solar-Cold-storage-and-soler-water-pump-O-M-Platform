@@ -1,12 +1,12 @@
-# Software Requirements Specification (SRS) — AgroSol
+# Software Requirements Specification (SRS) — Sunphora
 
-**Product:** AgroSol — Smart Solar Agricultural Infrastructure Management Platform
+**Product:** Sunphora — Smart Solar Agricultural Infrastructure Management Platform
 **Version:** 1.0
 **Status:** Implemented (v1.0)
 
 ## 1. Purpose
 
-AgroSol is a centralized, intelligent web platform for operating and maintaining
+Sunphora is a centralized, intelligent web platform for operating and maintaining
 decentralized solar-powered agricultural infrastructure — specifically solar cold-storage
 units and solar water pumps. It unifies digital asset management, IoT telemetry (simulated
 and hardware-ready), intelligent fault detection, maintenance operations, financing, and
@@ -73,7 +73,7 @@ door open, cooling failure, pump failure, low flow, motor overheat, low solar, s
 Readings are labelled `SIMULATED` and persisted in MongoDB.
 
 ### FR-6 MQTT / Hardware Integration
-Publisher and subscriber using MQTT.js and Mosquitto-compatible topics (`agrosol/{id}/sensors/*`).
+Publisher and subscriber using MQTT.js and Mosquitto-compatible topics (`sunphora/{id}/sensors/*`).
 Payload validation, timestamp checks, offline marking. Optional at runtime; simulator works
 without a broker.
 

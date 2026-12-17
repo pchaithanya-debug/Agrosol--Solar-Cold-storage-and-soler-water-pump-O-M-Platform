@@ -1,4 +1,4 @@
-# AgroSol API Documentation
+# Sunphora API Documentation
 
 Base URL: `http://localhost:4000/api/v1`
 
@@ -36,7 +36,7 @@ List endpoints return `data` as an array and pagination in `meta`:
 
 ### Authentication
 
-- `POST /auth/login` sets two HttpOnly cookies: `agrosol_access` (15 minutes) and `agrosol_refresh` (7 days).
+- `POST /auth/login` sets two HttpOnly cookies: `sunphora_access` (15 minutes) and `sunphora_refresh` (7 days).
 - Send cookies with `credentials: 'include'`.
 - `POST /auth/refresh` rotates both cookies.
 - The API also accepts `Authorization: Bearer <accessToken>` where a non-cookie client is used.
@@ -82,7 +82,7 @@ List endpoints return `data` as an array and pagination in `meta`:
 Login request:
 
 ```json
-{ "email": "owner@agrosol.test", "password": "AgroSol@2026" }
+{ "email": "owner@sunphora.test", "password": "Sunphora@2026" }
 ```
 
 ## 3. Installations

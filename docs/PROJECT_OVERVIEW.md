@@ -1,10 +1,10 @@
-# AgroSol Project Overview
+# Sunphora Project Overview
 
 ## 1. Problem
 
 Small and mid-sized agricultural operations increasingly depend on solar-powered cold storage and irrigation pumps. These systems fail silently: a compressor trips, a battery drains, a pump runs dry, or a sensor stops reporting. Farmers lose produce and water, owners lose equipment life, technicians work without history, and financing decisions lack operational evidence.
 
-AgroSol addresses this with an integrated operations platform that combines live telemetry, rule-based fault detection, maintenance workflows, preventive service planning, analytics, and subsidy-aware financing.
+Sunphora addresses this with an integrated operations platform that combines live telemetry, rule-based fault detection, maintenance workflows, preventive service planning, analytics, and subsidy-aware financing.
 
 ## 2. Product goals
 

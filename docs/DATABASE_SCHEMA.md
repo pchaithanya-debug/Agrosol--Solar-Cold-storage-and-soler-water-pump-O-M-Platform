@@ -1,4 +1,4 @@
-# Database Schema — AgroSol (MongoDB / Mongoose)
+# Database Schema — Sunphora (MongoDB / Mongoose)
 
 Conventions: `_id` ObjectId, `createdAt`/`updatedAt` timestamps, `versionKey: false`. All
 monetary fields are **integer paise** (`…Paise`). All datetimes are UTC `Date`. Sensor readings

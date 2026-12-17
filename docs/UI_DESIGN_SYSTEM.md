@@ -1,4 +1,4 @@
-# UI Design System — AgroSol
+# UI Design System — Sunphora
 
 ## Identity
 

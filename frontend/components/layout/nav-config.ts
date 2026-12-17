@@ -83,5 +83,5 @@ export function pageTitleForPath(pathname: string): string {
   if (pathname.startsWith("/installations/")) return "Installation";
   if (pathname.startsWith("/maintenance/")) return "Maintenance request";
   if (pathname.startsWith("/financing/")) return "Financing application";
-  return "AgroSol";
+  return "Sunphora";
 }

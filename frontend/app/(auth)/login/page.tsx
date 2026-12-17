@@ -57,7 +57,7 @@ export default function LoginPage() {
                 type="email"
                 autoComplete="email"
                 required
-                placeholder="you@agrosol.test"
+                placeholder="you@sunphora.test"
                 className="pl-9"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
@@ -102,7 +102,7 @@ export default function LoginPage() {
         </form>
 
         <p className="mt-4 text-center text-xs text-slate-500">
-          New to AgroSol?{" "}
+          New to Sunphora?{" "}
           <Link href="/register" className="font-semibold text-brand-700 hover:text-brand-800">
             Create an account
           </Link>

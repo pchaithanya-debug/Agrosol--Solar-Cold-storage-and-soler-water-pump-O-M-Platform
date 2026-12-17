@@ -19,7 +19,7 @@ describe("reference helpers", () => {
   it("resolves display names", () => {
     expect(refName({ name: "Cold Storage A" })).toBe("Cold Storage A");
     expect(refName({ code: "CS-A" })).toBe("CS-A");
-    expect(refName({ email: "farmer@agrosol.test" })).toBe("farmer@agrosol.test");
+    expect(refName({ email: "farmer@sunphora.test" })).toBe("farmer@sunphora.test");
     expect(refName("abc")).toBeUndefined();
   });
 

@@ -1,10 +1,10 @@
-# AgroSol User Guide
+# Sunphora User Guide
 
 This guide describes what each role can do and how the main screens are expected to work. Screens are implemented in the frontend; where a capability is API-only today it is still listed.
 
 ## 1. Signing in
 
-1. Open the AgroSol web application.
+1. Open the Sunphora web application.
 2. Enter your email and password.
 3. Use a demo account from the README, or register a new farmer or owner account.
 4. After sign-in you land on your role-appropriate dashboard.
